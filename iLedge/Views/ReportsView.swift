@@ -9,9 +9,10 @@ import SwiftUI
 
 struct ReportsView: View {
     @Environment(\.colorScheme) var colorScheme
+    @EnvironmentObject var localizationManager: LocalizationManager
     
     var backgroundColor: Color {
-        colorScheme == .dark ? Color(red: 0.05, green: 0.05, blue: 0.05) : Color(red: 0.95, green: 0.95, blue: 0.95)
+        AppConfig.Colors.background(for: colorScheme)
     }
     
     var body: some View {
@@ -25,17 +26,17 @@ struct ReportsView: View {
                         // Summary Cards
                         HStack(spacing: 16) {
                             SummaryCardView(
-                                title: "This Month",
+                                title: "reports.this.month",
                                 amount: "$0.00",
                                 change: "+0%",
-                                color: Color(red: 0.4, green: 0.9, blue: 0.5)
+                                color: AppConfig.Colors.accent
                             )
                             
                             SummaryCardView(
-                                title: "Last Month",
+                                title: "reports.last.month",
                                 amount: "$0.00",
                                 change: "+0%",
-                                color: Color(red: 0.4, green: 0.9, blue: 0.5)
+                                color: AppConfig.Colors.accent
                             )
                         }
                         .padding(.horizontal)
@@ -52,7 +53,7 @@ struct ReportsView: View {
                     .padding(.bottom, 100) // Space for tab bar
                 }
             }
-            .navigationTitle("Reports")
+            .navigationTitle("reports.title")
             .navigationBarTitleDisplayMode(.large)
         }
     }
@@ -66,40 +67,39 @@ struct SummaryCardView: View {
     @Environment(\.colorScheme) var colorScheme
     
     var cardBackground: Color {
-        colorScheme == .dark ? Color(red: 0.12, green: 0.12, blue: 0.12) : Color(red: 0.98, green: 0.98, blue: 0.98)
+        AppConfig.Colors.cardBackground(for: colorScheme)
     }
     
     var primaryTextColor: Color {
-        colorScheme == .dark ? .white : .black
+        AppConfig.Colors.primaryText(for: colorScheme)
     }
     
     var secondaryTextColor: Color {
-        colorScheme == .dark ? Color(white: 0.6) : Color(white: 0.4)
+        AppConfig.Colors.secondaryText(for: colorScheme)
     }
     
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(title)
-                .font(.subheadline)
+            Text(NSLocalizedString(title, comment: ""))
+                .font(AppConfig.Fonts.system(size: AppConfig.Fonts.body))
                 .foregroundColor(secondaryTextColor)
             
             Text(amount)
-                .font(.title2)
-                .fontWeight(.bold)
+                .font(AppConfig.Fonts.system(size: AppConfig.Fonts.title2, weight: AppConfig.Fonts.bold))
                 .foregroundColor(primaryTextColor)
             
-            HStack(spacing: 4) {
+            HStack(spacing: AppConfig.Spacing.xs) {
                 Image(systemName: "arrow.up.right")
-                    .font(.caption2)
+                    .font(AppConfig.Fonts.system(size: AppConfig.Fonts.caption - 2))
                 Text(change)
-                    .font(.caption)
+                    .font(AppConfig.Fonts.system(size: AppConfig.Fonts.caption))
             }
             .foregroundColor(color)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
         .background {
-            RoundedRectangle(cornerRadius: 16)
+            RoundedRectangle(cornerRadius: AppConfig.CornerRadius.large)
                 .fill(cardBackground)
         }
     }
@@ -109,40 +109,40 @@ struct ChartPlaceholderView: View {
     @Environment(\.colorScheme) var colorScheme
     
     var cardBackground: Color {
-        colorScheme == .dark ? Color(red: 0.12, green: 0.12, blue: 0.12) : Color(red: 0.98, green: 0.98, blue: 0.98)
+        AppConfig.Colors.cardBackground(for: colorScheme)
     }
     
     var primaryTextColor: Color {
-        colorScheme == .dark ? .white : .black
+        AppConfig.Colors.primaryText(for: colorScheme)
     }
     
     var secondaryTextColor: Color {
-        colorScheme == .dark ? Color(white: 0.6) : Color(white: 0.4)
+        AppConfig.Colors.secondaryText(for: colorScheme)
     }
     
     var iconColor: Color {
-        colorScheme == .dark ? Color(white: 0.5) : Color(white: 0.3)
+        AppConfig.Colors.icon(for: colorScheme)
     }
     
     var body: some View {
-        VStack(spacing: 16) {
-            Text("Spending Overview")
-                .font(.headline)
+        VStack(spacing: AppConfig.Spacing.large) {
+            Text("reports.spending.overview")
+                .font(AppConfig.Fonts.system(size: AppConfig.Fonts.body, weight: AppConfig.Fonts.semibold))
                 .foregroundColor(primaryTextColor)
                 .frame(maxWidth: .infinity, alignment: .leading)
             
-            RoundedRectangle(cornerRadius: 16)
+            RoundedRectangle(cornerRadius: AppConfig.CornerRadius.large)
                 .fill(cardBackground)
                 .frame(height: 250)
                 .overlay {
                     VStack {
                         Image(systemName: "chart.bar.fill")
-                            .font(.system(size: 50))
+                            .font(AppConfig.Fonts.system(size: AppConfig.Fonts.iconXXLarge))
                             .foregroundColor(iconColor)
-                        Text("Chart will appear here")
-                            .font(.subheadline)
+                        Text("reports.chart.placeholder")
+                            .font(AppConfig.Fonts.system(size: AppConfig.Fonts.body))
                             .foregroundColor(secondaryTextColor)
-                            .padding(.top, 8)
+                            .padding(.top, AppConfig.Spacing.small)
                     }
                 }
         }
@@ -153,39 +153,39 @@ struct CategoryBreakdownView: View {
     @Environment(\.colorScheme) var colorScheme
     
     var cardBackground: Color {
-        colorScheme == .dark ? Color(red: 0.12, green: 0.12, blue: 0.12) : Color(red: 0.98, green: 0.98, blue: 0.98)
+        AppConfig.Colors.cardBackground(for: colorScheme)
     }
     
     var primaryTextColor: Color {
-        colorScheme == .dark ? .white : .black
+        AppConfig.Colors.primaryText(for: colorScheme)
     }
     
     var secondaryTextColor: Color {
-        colorScheme == .dark ? Color(white: 0.6) : Color(white: 0.4)
+        AppConfig.Colors.secondaryText(for: colorScheme)
     }
     
     var iconColor: Color {
-        colorScheme == .dark ? Color(white: 0.5) : Color(white: 0.3)
+        AppConfig.Colors.icon(for: colorScheme)
     }
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text("Category Breakdown")
-                .font(.headline)
+        VStack(alignment: .leading, spacing: AppConfig.Spacing.large) {
+            Text("reports.category.breakdown")
+                .font(AppConfig.Fonts.system(size: AppConfig.Fonts.body, weight: AppConfig.Fonts.semibold))
                 .foregroundColor(primaryTextColor)
             
-            RoundedRectangle(cornerRadius: 16)
+            RoundedRectangle(cornerRadius: AppConfig.CornerRadius.large)
                 .fill(cardBackground)
                 .frame(height: 200)
                 .overlay {
                     VStack {
                         Image(systemName: "chart.pie.fill")
-                            .font(.system(size: 40))
+                            .font(AppConfig.Fonts.system(size: AppConfig.Fonts.iconXLarge))
                             .foregroundColor(iconColor)
-                        Text("No data available")
-                            .font(.subheadline)
+                        Text("reports.no.data")
+                            .font(AppConfig.Fonts.system(size: AppConfig.Fonts.body))
                             .foregroundColor(secondaryTextColor)
-                            .padding(.top, 8)
+                            .padding(.top, AppConfig.Spacing.small)
                     }
                 }
         }

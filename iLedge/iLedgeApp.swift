@@ -11,12 +11,23 @@ import SwiftData
 @main
 struct iLedgeApp: App {
     @StateObject private var themeManager = ThemeManager()
+    @StateObject private var localizationManager = LocalizationManager()
     
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
-            Item.self,
+            Account.self,
+            Expense.self,
+            Item.self, // Keep for backward compatibility, can be removed later
         ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
+        
+        // Configure for local storage
+        // For future iCloud sync, change to:
+        // ModelConfiguration(schema: schema, cloudKitDatabase: .automatic)
+        let modelConfiguration = ModelConfiguration(
+            schema: schema,
+            isStoredInMemoryOnly: false,
+            allowsSave: true
+        )
 
         do {
             return try ModelContainer(for: schema, configurations: [modelConfiguration])
@@ -29,7 +40,9 @@ struct iLedgeApp: App {
         WindowGroup {
             MainTabView()
                 .environmentObject(themeManager)
+                .environmentObject(localizationManager)
                 .preferredColorScheme(themeManager.colorScheme)
+                .environment(\.locale, localizationManager.locale)
         }
         .modelContainer(sharedModelContainer)
     }

@@ -9,21 +9,22 @@ import SwiftUI
 
 struct TransactionsView: View {
     @Environment(\.colorScheme) var colorScheme
+    @EnvironmentObject var localizationManager: LocalizationManager
     
     var backgroundColor: Color {
-        colorScheme == .dark ? Color(red: 0.05, green: 0.05, blue: 0.05) : Color(red: 0.95, green: 0.95, blue: 0.95)
+        AppConfig.Colors.background(for: colorScheme)
     }
     
     var primaryTextColor: Color {
-        colorScheme == .dark ? .white : .black
+        AppConfig.Colors.primaryText(for: colorScheme)
     }
     
     var secondaryTextColor: Color {
-        colorScheme == .dark ? Color(white: 0.6) : Color(white: 0.4)
+        AppConfig.Colors.secondaryText(for: colorScheme)
     }
     
     var iconColor: Color {
-        colorScheme == .dark ? Color(white: 0.5) : Color(white: 0.3)
+        AppConfig.Colors.icon(for: colorScheme)
     }
     
     var body: some View {
@@ -37,28 +38,27 @@ struct TransactionsView: View {
                         // Empty state
                         VStack(spacing: 16) {
                             Image(systemName: "list.bullet.rectangle")
-                                .font(.system(size: 60))
+                                .font(AppConfig.Fonts.system(size: AppConfig.Fonts.iconHuge))
                                 .foregroundColor(iconColor)
                             
-                            Text("No Assets")
-                                .font(.title2)
-                                .fontWeight(.semibold)
+                            Text("transactions.empty.title")
+                                .font(AppConfig.Fonts.system(size: AppConfig.Fonts.title2, weight: AppConfig.Fonts.semibold))
                                 .foregroundColor(primaryTextColor)
                             
-                            Text("Start tracking your assets and expenses")
-                                .font(.subheadline)
+                            Text("transactions.empty.description")
+                                .font(AppConfig.Fonts.system(size: AppConfig.Fonts.body))
                                 .foregroundColor(secondaryTextColor)
                                 .multilineTextAlignment(.center)
                             
                             Button(action: {}) {
-                                Label("Add Asset", systemImage: "plus.circle.fill")
-                                    .font(.headline)
-                                    .foregroundColor(.black)
-                                    .padding(.horizontal, 24)
-                                    .padding(.vertical, 12)
+                                Label("transactions.add.asset", systemImage: "plus.circle.fill")
+                                    .font(AppConfig.Fonts.system(size: AppConfig.Fonts.body, weight: AppConfig.Fonts.semibold))
+                                    .foregroundColor(AppConfig.Colors.black)
+                                    .padding(.horizontal, AppConfig.Spacing.xxl)
+                                    .padding(.vertical, AppConfig.Spacing.medium)
                                     .background {
-                                        RoundedRectangle(cornerRadius: 12)
-                                            .fill(Color(red: 0.4, green: 0.9, blue: 0.5))
+                                        RoundedRectangle(cornerRadius: AppConfig.CornerRadius.medium)
+                                            .fill(AppConfig.Colors.accent)
                                     }
                             }
                             .padding(.top, 8)
@@ -69,14 +69,14 @@ struct TransactionsView: View {
                     .padding(.bottom, 100) // Space for tab bar
                 }
             }
-            .navigationTitle("Assets")
+            .navigationTitle("transactions.title")
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button(action: {}) {
                         Image(systemName: "plus.circle.fill")
-                            .font(.title3)
-                            .foregroundColor(Color(red: 0.4, green: 0.9, blue: 0.5))
+                            .font(AppConfig.Fonts.system(size: AppConfig.Fonts.title3))
+                            .foregroundColor(AppConfig.Colors.accent)
                     }
                 }
             }

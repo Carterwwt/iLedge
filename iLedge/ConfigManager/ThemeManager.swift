@@ -16,12 +16,16 @@ enum AppTheme: String, CaseIterable {
     var displayName: String {
         switch self {
         case .light:
-            return "Light"
+            return NSLocalizedString("theme.light", comment: "")
         case .dark:
-            return "Dark"
+            return NSLocalizedString("theme.dark", comment: "")
         case .system:
-            return "System"
+            return NSLocalizedString("theme.system", comment: "")
         }
+    }
+    
+    var localizedDisplayName: String {
+        displayName
     }
     
     var colorScheme: ColorScheme? {
