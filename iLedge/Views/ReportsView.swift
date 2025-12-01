@@ -10,6 +10,7 @@ import SwiftUI
 struct ReportsView: View {
     @Environment(\.colorScheme) var colorScheme
     @EnvironmentObject var localizationManager: LocalizationManager
+    @EnvironmentObject var themeManager: ThemeManager
     
     var backgroundColor: Color {
         AppConfig.Colors.background(for: colorScheme)
@@ -55,6 +56,19 @@ struct ReportsView: View {
             }
             .navigationTitle("reports.title")
             .navigationBarTitleDisplayMode(.large)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    ProfileIconButton()
+                }
+            }
+            .navigationDestination(for: NavigationDestination.self) { destination in
+                switch destination {
+                case .settings:
+                    SettingsView()
+                        .environmentObject(themeManager)
+                        .environmentObject(localizationManager)
+                }
+            }
         }
     }
 }
@@ -194,5 +208,7 @@ struct CategoryBreakdownView: View {
 
 #Preview {
     ReportsView()
+        .environmentObject(ThemeManager())
+        .environmentObject(LocalizationManager())
 }
 

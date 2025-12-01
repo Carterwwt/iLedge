@@ -10,6 +10,7 @@ import SwiftUI
 struct TransactionsView: View {
     @Environment(\.colorScheme) var colorScheme
     @EnvironmentObject var localizationManager: LocalizationManager
+    @EnvironmentObject var themeManager: ThemeManager
     
     var backgroundColor: Color {
         AppConfig.Colors.background(for: colorScheme)
@@ -73,11 +74,23 @@ struct TransactionsView: View {
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button(action: {}) {
-                        Image(systemName: "plus.circle.fill")
-                            .font(AppConfig.Fonts.system(size: AppConfig.Fonts.title3))
-                            .foregroundColor(AppConfig.Colors.accent)
+                    HStack(spacing: 12) {
+                        Button(action: {}) {
+                            Image(systemName: "plus.circle.fill")
+                                .font(AppConfig.Fonts.system(size: AppConfig.Fonts.title3))
+                                .foregroundColor(AppConfig.Colors.accent)
+                        }
+                        
+                        ProfileIconButton()
                     }
+                }
+            }
+            .navigationDestination(for: NavigationDestination.self) { destination in
+                switch destination {
+                case .settings:
+                    SettingsView()
+                        .environmentObject(themeManager)
+                        .environmentObject(localizationManager)
                 }
             }
         }
@@ -86,5 +99,7 @@ struct TransactionsView: View {
 
 #Preview {
     TransactionsView()
+        .environmentObject(ThemeManager())
+        .environmentObject(LocalizationManager())
 }
 

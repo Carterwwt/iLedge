@@ -25,15 +25,11 @@ struct HomeView: View {
                 
                 ScrollView {
                     VStack(spacing: 0) {
-                        // Top Header Section
-                        HomeHeaderView()
-                            .padding(.horizontal)
-                            .padding(.top, 8)
                         
                         // Total Balance Section
                         TotalBalanceView()
                             .padding(.horizontal)
-                            .padding(.top, 24)
+                            .padding(.top, 0)
                         
                         // Action Buttons (Send, Add money, Request)
                         ActionButtonsView()
@@ -58,7 +54,12 @@ struct HomeView: View {
                     .padding(.bottom, 100) // Space for tab bar
                 }
             }
-            .navigationBarHidden(true)
+            .navigationBarTitleDisplayMode(.large)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    ProfileIconButton()
+                }
+            }
             .navigationDestination(for: NavigationDestination.self) { destination in
                 switch destination {
                 case .settings:
@@ -69,10 +70,6 @@ struct HomeView: View {
             }
         }
     }
-}
-
-enum NavigationDestination: Hashable {
-    case settings
 }
 
 #Preview {
